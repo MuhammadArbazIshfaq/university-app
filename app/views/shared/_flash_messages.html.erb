@@ -1,0 +1,11 @@
+<% if flash[:alert] %>
+  <div class="card-panel orange lighten-4 orange-text text-darken-4">
+    <i class="material-icons left">warning</i><%= flash[:alert] %>
+  </div>
+<% end %>
+
+<% if flash[:notice] %>
+  <div class="card-panel green lighten-4 green-text text-darken-4">
+    <i class="material-icons left">check_circle</i><%= flash[:notice] %>
+  </div>
+<% end %>

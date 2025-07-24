@@ -1,0 +1,12 @@
+<% if object.errors.any? %>
+  <div class="card-panel red lighten-4 red-text text-darken-4">
+    <h5><i class="material-icons left">error</i>
+      <%= pluralize(object.errors.count, "error") %> prohibited this record from being saved:
+    </h5>
+    <ul class="collection">
+      <% object.errors.full_messages.each do |message| %>
+        <li class="collection-item red-text"><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

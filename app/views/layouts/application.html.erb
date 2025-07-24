@@ -107,71 +107,16 @@
   <body>
     <div class="site-wrapper">
       <header>
-        <!-- Dropdown Structure -->
-        <ul id="dropdown1" class="dropdown-content">
-          <li><a href="#!">one</a></li>
-          <li><a href="#!">two</a></li>
-          <li class="divider"></li>
-          <li><a href="#!">three</a></li>
-        </ul>
-        
-        <!-- Mobile Sidenav Structure -->
-        <ul class="sidenav" id="mobile-demo">
-          <li> <%= link_to "Home", root_path %></li>
-          <li>  <%= link_to "New Course", new_course_path %></li>
-          <li> <%= link_to "About", about_path %></li>
-          <li><a href="#!">Account Settings</a></li>
-          <li><a href="#!">Profile</a></li>
-          <li><a href="#!">Logout</a></li>
-        </ul>
-        
-        <nav>
-          <div class="nav-wrapper">
-            <div class="container">
-              <a href="#" class="brand-logo right">Tech University</a>
-              <!-- Mobile menu trigger -->
-              <a href="#" data-target="mobile-demo" class="sidenav-trigger"><i class="material-icons">menu</i></a>
-              <!-- Desktop navigation -->
-              <ul id="nav-mobile" class="left hide-on-med-and-down">
-                <li> <%= link_to "Home", root_path %></li>
-                <li>  <%= link_to "New Course", new_course_path %></li>
-                <li> <%= link_to "About", about_path %></li>
-                <li><a class="dropdown-trigger" href="#!" data-target="dropdown1">Accounts<i class="material-icons right">arrow_drop_down</i></a></li>
-              </ul>
-            </div>
-          </div>
-        </nav>
-      </header> 
+        <%= render 'layouts/navbar' %>
+      </header>
       <main>
         <div class="container">
+          <%= render 'shared/flash_messages' %>
           <%= yield %>
         </div>
       </main>
 
-      <footer class="page-footer">
-        <div class="container">
-          <div class="row">
-            <div class="col l6 s12">
-              <h5 class="white-text">Tech University</h5>
-            </div>
-            <div class="col l4 offset-l2 s12">
-              <h5 class="white-text">Links</h5>
-              <ul>
-                <li><a class="grey-text text-lighten-3" href="#!">Link 1</a></li>
-                <li><a class="grey-text text-lighten-3" href="#!">Link 2</a></li>
-                <li><a class="grey-text text-lighten-3" href="#!">Link 3</a></li>
-                <li><a class="grey-text text-lighten-3" href="#!">Link 4</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="footer-copyright">
-          <div class="container">
-            © 2014 Tech University
-            <a class="grey-text text-lighten-4 right" href="#!">More Links</a>
-          </div>
-        </div>
-      </footer>
+      <%= render 'layouts/footer' %>
     </div>
   </body>
 </html>

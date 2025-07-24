@@ -13,4 +13,5 @@ Rails.application.routes.draw do
   root "courses#index"
   get "courses/new" => "courses#new", as: :new_course
   get "about" => "pages#about"
+  resources :students, except: [ :destroy ]
 end

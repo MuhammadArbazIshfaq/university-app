@@ -25,25 +25,153 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    
+    <%# Override Materialize with inline CSS - must be last! %>
+    <style>
+      /* Layout and Sticky Footer CSS - Override Materialize */
+      html {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      .site-wrapper {
+        min-height: 100vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      header {
+        flex-shrink: 0 !important;
+      }
+
+      main {
+        flex: 1 0 auto !important;
+        padding-bottom: 20px;
+      }
+
+      /* Ensure footer sticks to bottom */
+      .page-footer {
+        flex-shrink: 0 !important;
+        margin-top: auto !important;
+      }
+    </style>
+    
+    <%# Materialize JavaScript CDN %>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    
+    <%# Debug script to test if Materialize loads %>
+    <script>
+      window.addEventListener('load', function() {
+        console.log("Window loaded, M available:", typeof M !== 'undefined');
+        if (typeof M !== 'undefined') {
+          console.log("Materialize version:", M.version || "unknown");
+          
+          // Initialize dropdowns directly
+          setTimeout(function() {
+            // Initialize dropdowns
+            var dropdowns = document.querySelectorAll('.dropdown-trigger');
+            if (dropdowns.length > 0) {
+              console.log("Direct initialization: Found " + dropdowns.length + " dropdown triggers");
+              var instances = M.Dropdown.init(dropdowns, {
+                hover: false,
+                coverTrigger: false,
+                constrainWidth: false,
+                closeOnClick: true
+              });
+              console.log("Direct initialization: Dropdowns initialized", instances);
+            }
+            
+            // Initialize sidenav
+            var sidenavs = document.querySelectorAll('.sidenav');
+            if (sidenavs.length > 0) {
+              console.log("Direct initialization: Found " + sidenavs.length + " sidenavs");
+              var sidenavInstances = M.Sidenav.init(sidenavs, {
+                edge: 'left',
+                draggable: true
+              });
+              console.log("Direct initialization: Sidenavs initialized", sidenavInstances);
+            }
+          }, 500);
+        }
+      });
+    </script>
+    
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <nav>
-    <div class="container">
-    <div class="nav-wrapper">
-      <a href="#" class="brand-logo right">Logo</a>
-      <ul id="nav-mobile" class="left hide-on-med-and-down">
-        <li> <%= link_to "Home", root_path %></li>
-        <li>  <%= link_to "New Course", new_course_path %></li>
-        <li> <%= link_to "About", about_path %></li>
-      </ul>
-  </nav>
-    </div>
+    <div class="site-wrapper">
+      <header>
+        <!-- Dropdown Structure -->
+        <ul id="dropdown1" class="dropdown-content">
+          <li><a href="#!">one</a></li>
+          <li><a href="#!">two</a></li>
+          <li class="divider"></li>
+          <li><a href="#!">three</a></li>
+        </ul>
+        
+        <!-- Mobile Sidenav Structure -->
+        <ul class="sidenav" id="mobile-demo">
+          <li> <%= link_to "Home", root_path %></li>
+          <li>  <%= link_to "New Course", new_course_path %></li>
+          <li> <%= link_to "About", about_path %></li>
+          <li><a href="#!">Account Settings</a></li>
+          <li><a href="#!">Profile</a></li>
+          <li><a href="#!">Logout</a></li>
+        </ul>
+        
+        <nav>
+          <div class="nav-wrapper">
+            <div class="container">
+              <a href="#" class="brand-logo right">Tech University</a>
+              <!-- Mobile menu trigger -->
+              <a href="#" data-target="mobile-demo" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+              <!-- Desktop navigation -->
+              <ul id="nav-mobile" class="left hide-on-med-and-down">
+                <li> <%= link_to "Home", root_path %></li>
+                <li>  <%= link_to "New Course", new_course_path %></li>
+                <li> <%= link_to "About", about_path %></li>
+                <li><a class="dropdown-trigger" href="#!" data-target="dropdown1">Accounts<i class="material-icons right">arrow_drop_down</i></a></li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </header> 
+      <main>
+        <div class="container">
+          <%= yield %>
+        </div>
+      </main>
 
-  </div>
-  <div class="container">
-    <%= yield %>
-  </div>
+      <footer class="page-footer">
+        <div class="container">
+          <div class="row">
+            <div class="col l6 s12">
+              <h5 class="white-text">Tech University</h5>
+            </div>
+            <div class="col l4 offset-l2 s12">
+              <h5 class="white-text">Links</h5>
+              <ul>
+                <li><a class="grey-text text-lighten-3" href="#!">Link 1</a></li>
+                <li><a class="grey-text text-lighten-3" href="#!">Link 2</a></li>
+                <li><a class="grey-text text-lighten-3" href="#!">Link 3</a></li>
+                <li><a class="grey-text text-lighten-3" href="#!">Link 4</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-copyright">
+          <div class="container">
+            © 2014 Tech University
+            <a class="grey-text text-lighten-4 right" href="#!">More Links</a>
+          </div>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>

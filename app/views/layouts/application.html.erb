@@ -17,12 +17,33 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <%# Materialize CSS CDN as backup %>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <%# Material Icons %>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+    <nav>
+    <div class="container">
+    <div class="nav-wrapper">
+      <a href="#" class="brand-logo right">Logo</a>
+      <ul id="nav-mobile" class="left hide-on-med-and-down">
+        <li> <%= link_to "Home", root_path %></li>
+        <li>  <%= link_to "New Course", new_course_path %></li>
+        <li> <%= link_to "About", about_path %></li>
+      </ul>
+  </nav>
+    </div>
+
+  </div>
+  <div class="container">
     <%= yield %>
+  </div>
   </body>
 </html>

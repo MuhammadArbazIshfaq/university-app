@@ -1,3 +1,4 @@
+@import "materialize";
 /*
  * This is a manifest file that'll be compiled into application.css.
  *
@@ -6,5 +7,6 @@
  * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
  * depending on specificity.
  *
+ *= require material_icons
  * Consider organizing styles into separate files for maintainability.
  */

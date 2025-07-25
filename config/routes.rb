@@ -11,10 +11,12 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "courses#index"
-  get "courses/new" => "courses#new", as: :new_course
+  resources :courses, only: [:index, :new]
   get "about" => "pages#about"
   resources :students, except: [ :destroy ]
   get "login" , to: "logins#new", as: :login
   post "login" , to: "logins#create"
   delete "logout" , to: "logins#destroy", as: :logout
+  resources :course_enrollments, only: [:create]
+
 end

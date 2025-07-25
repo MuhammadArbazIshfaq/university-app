@@ -11,7 +11,12 @@
             </div>
             <div class="card-action">
               <a href="#">Details</a>
-              <a href="#">Enroll</a>
+              <% if logged_in? && !(current_user.courses.include?(course)) %>
+                <%= form_with url: course_enrollments_path, method: :post, local: true do |form| %>
+                  <%= form.hidden_field :course_id, value: course.id %>
+                  <%= form.submit "Enroll", class: "btn waves-effect waves-light green" %>
+                <% end %>
+              <% end %>
             </div>
           </div>
         </div>

@@ -1,0 +1,30 @@
+<div class="row">
+  <div class="col s12">
+    <h2 class="center-align">Login</h2>
+    
+    <%= form_with url: login_path, method: :post, local: true do |form| %>
+      <div class="row">
+        <div class="input-field col s12">
+          <%= form.email_field :email, class: "validate" %>
+          <%= form.label :email %>
+          <span class="helper-text" data-error="Valid email required" data-success="Good"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-field col s12">
+          <%= form.password_field :password, class: "validate" %>
+          <%= form.label :password %>
+          <span class="helper-text" data-error="Valid password required" data-success="Good"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col s12 center-align">
+          <%= form.submit "Log In", class: "btn waves-effect waves-light blue" %>
+          <%= link_to "Sign Up", new_student_path, class: "btn waves-effect waves-light green" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

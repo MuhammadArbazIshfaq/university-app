@@ -1,0 +1,39 @@
+<%= form_with model: @student, local: true do |form| %>
+      <%= render "shared/error_messages", object: @student %>
+
+      <div class="row">
+        <div class="input-field col s12">
+          <%= form.text_field :name, class: "validate" %>
+          <%= form.label :name %>
+          <span class="helper-text" data-error="Name is required" data-success="Good"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-field col s12">
+          <%= form.email_field :email, class: "validate" %>
+          <%= form.label :email %>
+          <span class="helper-text" data-error="Valid email required" data-success="Good"></span>
+        </div>
+      </div>
+    <div class="row">
+          <div class="input-field col s12">
+            <%= form.password_field :password, class: "validate" %>
+            <%= form.label :password %>
+            <span class="helper-text" data-error="Valid password required" data-success="Good"></span>
+          </div>
+        </div>
+         <div class="row">
+        <div class="input-field col s12">
+          <%= form.password_field :password_confirmation, class: "validate" %>
+          <%= form.label :password_confirmation %>
+          <span class="helper-text" data-error="Valid password confirmation required" data-success="Good"></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col s12 center-align">
+          <%= form.submit @student.new_record? ? "Create Student" : "Update Student", class: "btn waves-effect waves-light blue" %>
+          <%= link_to "Cancel", students_path, class: "btn waves-effect waves-light grey" %>
+        </div>
+      </div>
+    <% end %>

@@ -14,4 +14,7 @@ Rails.application.routes.draw do
   get "courses/new" => "courses#new", as: :new_course
   get "about" => "pages#about"
   resources :students, except: [ :destroy ]
+  get "login" , to: "logins#new", as: :login
+  post "login" , to: "logins#create"
+  delete "logout" , to: "logins#destroy", as: :logout
 end

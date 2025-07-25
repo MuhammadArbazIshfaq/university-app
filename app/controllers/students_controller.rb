@@ -1,4 +1,8 @@
 class StudentsController < ApplicationController
+  skip_before_action :require_login, only: [:new, :create]
+
+  before_action :set_student, only: [:show, :edit, :update]
+  before_action :require_same_student, only: [:edit, :update]
   def index
     @students = Student.all
   end
@@ -19,17 +23,14 @@ class StudentsController < ApplicationController
   end
 
 def show
-    @student = Student.find(params[:id])
   end
 
   def edit
-    @student = Student.find(params[:id])
     
 
   end
 
   def update
-    @student = Student.find(params[:id])
     if @student.update(student_params)
       redirect_to students_path, notice: "Student was successfully updated."
     else
@@ -41,6 +42,17 @@ def show
   private
 
   def student_params
-    params.require(:student).permit(:name, :email)
+    params.require(:student).permit(:name, :email, :password, :password_confirmation)
+  end
+
+  def set_student
+    @student = Student.find(params[:id])
+  end
+
+  def require_same_student
+    if current_user != @student
+      flash[:alert] = "You can only edit your own profile."
+      redirect_to students_path
+    end
   end
 end

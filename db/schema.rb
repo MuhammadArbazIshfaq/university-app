@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_24_074642) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_25_042744) do
   create_table "courses", force: :cascade do |t|
     t.string "name", null: false
     t.text "description"
@@ -24,5 +24,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_24_074642) do
     t.string "email", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "password_digest"
   end
 end

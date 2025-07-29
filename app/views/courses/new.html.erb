@@ -1,2 +1,58 @@
-<h1>New Course</h1>
-<p>Welcome to the new course page.</p>
+<div class="container" style="margin-top: 40px; margin-bottom: 60px;">
+  <div class="card z-depth-3 white">
+    <div class="card-content">
+      <h4 class="center-align theme-text">
+        <i class="material-icons left">add</i>Add New Course
+      </h4>
+
+      <%= form_with model: @course, local: true, class: "col s12" do |form| %>
+        <div class="row">
+          <!-- Course Name -->
+          <div class="input-field col s12">
+            <%= form.text_field :name, id: "course_name", class: "validate" %>
+            <%= form.label :name, "Course Name" %>
+            <% if @course.errors[:name].any? %>
+              <span class="helper-text red-text">
+                <i class="material-icons tiny">error</i>
+                <%= @course.errors[:name].first %>
+              </span>
+            <% end %>
+          </div>
+
+          <!-- Short Name -->
+          <div class="input-field col s12 m6">
+            <%= form.text_field :short_name, id: "course_short_name", class: "validate" %>
+            <%= form.label :short_name, "Short Name (e.g., CS101)" %>
+            <% if @course.errors[:short_name].any? %>
+              <span class="helper-text red-text">
+                <i class="material-icons tiny">error</i>
+                <%= @course.errors[:short_name].first %>
+              </span>
+            <% end %>
+          </div>
+
+          <!-- Description -->
+          <div class="input-field col s12">
+            <%= form.text_area :description, id: "course_description", class: "materialize-textarea" %>
+            <%= form.label :description, "Course Description" %>
+            <% if @course.errors[:description].any? %>
+              <span class="helper-text red-text">
+                <i class="material-icons tiny">error</i>
+                <%= @course.errors[:description].first %>
+              </span>
+            <% end %>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="col s12 center-align" style="margin-top: 20px;">
+            <%= form.submit "Create Course", class: "btn waves-effect waves-light theme-color" %>
+            
+            <%= link_to courses_path, class: "btn waves-effect waves-light grey" do %>
+              <i class="material-icons left">cancel</i>Cancel
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

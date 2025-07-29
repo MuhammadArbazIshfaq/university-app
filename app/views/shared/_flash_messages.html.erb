@@ -1,11 +1,34 @@
 <% if flash[:alert] %>
-  <div class="card-panel orange lighten-4 orange-text text-darken-4">
+  <div class="card-panel orange lighten-4 orange-text text-darken-4 dismissible-alert" style="position: relative; padding-right: 50px;">
     <i class="material-icons left">warning</i><%= flash[:alert] %>
+    <i class="material-icons right dismissible-close" style="cursor: pointer; position: absolute; right: 15px; top: 15px; font-size: 20px;" onclick="this.parentElement.style.display='none'">close</i>
   </div>
 <% end %>
 
 <% if flash[:notice] %>
-  <div class="card-panel green lighten-4 green-text text-darken-4">
+  <div class="card-panel green lighten-4 green-text text-darken-4 dismissible-alert" style="position: relative; padding-right: 50px;">
     <i class="material-icons left">check_circle</i><%= flash[:notice] %>
+    <i class="material-icons right dismissible-close" style="cursor: pointer; position: absolute; right: 15px; top: 15px; font-size: 20px;" onclick="this.parentElement.style.display='none'">close</i>
+  </div>
+<% end %>
+
+<% if flash[:success] %>
+  <div class="card-panel teal lighten-4 teal-text text-darken-4 dismissible-alert" style="position: relative; padding-right: 50px;">
+    <i class="material-icons left">check</i><%= flash[:success] %>
+    <i class="material-icons right dismissible-close" style="cursor: pointer; position: absolute; right: 15px; top: 15px; font-size: 20px;" onclick="this.parentElement.style.display='none'">close</i>
+  </div>
+<% end %>
+
+<% if flash[:error] %>
+  <div class="card-panel red lighten-4 red-text text-darken-4 dismissible-alert" style="position: relative; padding-right: 50px;">
+    <i class="material-icons left">error</i><%= flash[:error] %>
+    <i class="material-icons right dismissible-close" style="cursor: pointer; position: absolute; right: 15px; top: 15px; font-size: 20px;" onclick="this.parentElement.style.display='none'">close</i>
+  </div>
+<% end %>
+
+<% if flash[:warning] %>
+  <div class="card-panel amber lighten-4 amber-text text-darken-4 dismissible-alert" style="position: relative; padding-right: 50px;">
+    <i class="material-icons left">warning</i><%= flash[:warning] %>
+    <i class="material-icons right dismissible-close" style="cursor: pointer; position: absolute; right: 15px; top: 15px; font-size: 20px;" onclick="this.parentElement.style.display='none'">close</i>
   </div>
 <% end %>

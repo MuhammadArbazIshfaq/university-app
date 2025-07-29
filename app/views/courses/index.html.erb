@@ -9,12 +9,12 @@
               <span class="card-title"><%= course.short_name %>: <%= course.name %></span>
               <p><%= course.description %></p>
             </div>
-            <div class="card-action">
-              <a href="#">Details</a>
+            <div class="card-action" style="display: flex; gap: 10px; align-items: center;">
+              <%= link_to "Details", course_path(course), class: "btn waves-effect waves-light", style: "background-color: #ee6e73;" %>
               <% if logged_in? && !(current_user.courses.include?(course)) %>
-                <%= form_with url: course_enrollments_path, method: :post, local: true do |form| %>
+                <%= form_with url: course_enrollments_path, method: :post, local: true, style: "margin: 0;" do |form| %>
                   <%= form.hidden_field :course_id, value: course.id %>
-                  <%= form.submit "Enroll", class: "btn waves-effect waves-light green" %>
+                  <%= form.submit "Enroll", class: "btn waves-effect waves-light green darken-1" %>
                 <% end %>
               <% end %>
             </div>

@@ -1,0 +1,19 @@
+    <div class="container" style="margin-top: 40px; margin-bottom: 60px;">
+      <div class="card z-depth-3 white">
+        <div class="card-content">
+          <h4 class="center-align red-text text-lighten-1">
+            <i class="material-icons left">info</i>Course Details
+          </h4>
+
+          <p>
+            <strong>Name:</strong> <%= @course.name %><br>
+            <strong>Short Name:</strong> <%= @course.short_name %><br>
+            <strong>Description:</strong> <%= @course.description %>
+          </p>
+
+          <div class="col s12 center-align" style="margin-top: 20px;">
+            <%= link_to "Back to Courses", courses_path, class: "btn waves-effect waves-light grey" %>
+          </div>
+        </div>
+      </div>
+    </div>

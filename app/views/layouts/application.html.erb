@@ -19,7 +19,12 @@
 
     <%# Materialize CSS CDN as backup %>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-    
+    <!-- Add this in the <head> section if not already included -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+
     <%# Material Icons %>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
@@ -58,45 +63,102 @@
         flex-shrink: 0 !important;
         margin-top: auto !important;
       }
+
+      /* Flash messages styling */
+      .dismissible-alert {
+        animation: slideInDown 0.3s ease-out;
+        transition: all 0.3s ease;
+      }
+
+      .dismissible-close:hover {
+        background-color: rgba(0,0,0,0.1);
+        border-radius: 50%;
+        padding: 2px;
+      }
+
+      /* Custom theme color */
+      .theme-color {
+        background-color: #ee6e73 !important;
+      }
+
+      .theme-text {
+        color: #ee6e73 !important;
+      }
+
+      @keyframes slideInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
     </style>
     
     <%# Materialize JavaScript CDN %>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
     
-    <%# Debug script to test if Materialize loads %>
+    <%# Reliable Materialize initialization %>
     <script>
-      window.addEventListener('load', function() {
-        console.log("Window loaded, M available:", typeof M !== 'undefined');
-        if (typeof M !== 'undefined') {
-          console.log("Materialize version:", M.version || "unknown");
-          
-          // Initialize dropdowns directly
-          setTimeout(function() {
+      let materializeInitialized = false;
+      
+      function initializeMaterializeComponents() {
+        if (typeof M === 'undefined') {
+          setTimeout(initializeMaterializeComponents, 50);
+          return;
+        }
+
+        // Only run full initialization if needed
+        const dropdowns = document.querySelectorAll('.dropdown-trigger');
+        const sidenavs = document.querySelectorAll('.sidenav');
+        
+        // Quick check if components are already initialized
+        if (dropdowns.length > 0) {
+          const firstDropdown = M.Dropdown.getInstance(dropdowns[0]);
+          if (!firstDropdown) {
+            // Destroy any existing instances
+            dropdowns.forEach(function(el) {
+              const instance = M.Dropdown.getInstance(el);
+              if (instance) instance.destroy();
+            });
+            
             // Initialize dropdowns
-            var dropdowns = document.querySelectorAll('.dropdown-trigger');
-            if (dropdowns.length > 0) {
-              console.log("Direct initialization: Found " + dropdowns.length + " dropdown triggers");
-              var instances = M.Dropdown.init(dropdowns, {
-                hover: false,
-                coverTrigger: false,
-                constrainWidth: false,
-                closeOnClick: true
-              });
-              console.log("Direct initialization: Dropdowns initialized", instances);
-            }
+            M.Dropdown.init(dropdowns, {
+              hover: false,
+              coverTrigger: false,
+              constrainWidth: false,
+              closeOnClick: true,
+              alignment: 'left'
+            });
+          }
+        }
+
+        if (sidenavs.length > 0) {
+          const firstSidenav = M.Sidenav.getInstance(sidenavs[0]);
+          if (!firstSidenav) {
+            // Destroy any existing instances
+            sidenavs.forEach(function(el) {
+              const instance = M.Sidenav.getInstance(el);
+              if (instance) instance.destroy();
+            });
             
             // Initialize sidenav
-            var sidenavs = document.querySelectorAll('.sidenav');
-            if (sidenavs.length > 0) {
-              console.log("Direct initialization: Found " + sidenavs.length + " sidenavs");
-              var sidenavInstances = M.Sidenav.init(sidenavs, {
-                edge: 'left',
-                draggable: true
-              });
-              console.log("Direct initialization: Sidenavs initialized", sidenavInstances);
-            }
-          }, 500);
+            M.Sidenav.init(sidenavs);
+          }
         }
+      }
+
+      // Initialize on DOM ready (first page load)
+      document.addEventListener('DOMContentLoaded', function() {
+        initializeMaterializeComponents();
+      });
+      
+      // Lighter initialization on Turbo navigation
+      document.addEventListener('turbo:load', function() {
+        // Small delay to ensure DOM is ready
+        setTimeout(initializeMaterializeComponents, 10);
       });
     </script>
     
